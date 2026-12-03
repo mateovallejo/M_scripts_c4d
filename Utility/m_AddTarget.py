@@ -85,11 +85,12 @@ def main():
     color = c4d.Vector(RandomValueC(), RandomValueC(), RandomValueC()) # Random color
     nullObj = c4d.BaseObject(c4d.Onull)
     nullObj.SetName(obj.GetName() + "_Target")
-    nullObj[c4d.NULLOBJECT_DISPLAY] = 10
+    nullObj[c4d.NULLOBJECT_DISPLAY] = 1
     nullObj[c4d.ID_BASEOBJECT_USECOLOR] = 2
     nullObj[c4d.ID_BASELIST_ICON_COLORIZE_MODE] = 2
     nullObj[c4d.ID_BASEOBJECT_COLOR] = color
     nullObj[c4d.ID_BASELIST_ICON_COLOR] = color
+    nullObj[c4d.ID_BASELIST_ICON_FILE] = "1058512"
     #doc.InsertObject(nullObj)
     nullObj.InsertAfter(obj)
     doc.AddUndo(c4d.UNDOTYPE_NEW, nullObj)

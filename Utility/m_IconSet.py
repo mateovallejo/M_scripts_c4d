@@ -99,7 +99,8 @@ def main():
         31: "Grass",
         32: "Stage",
         33: "Spline",
-        34: "Spotlight"
+        34: "Spotlight",
+        35: "Molecule"
     }
 
     # Define icon IDs
@@ -130,7 +131,8 @@ def main():
         31: "&i1028462&",
         32: "&i5136&",
         33: "&i%d&" % c4d.Ospline,
-        34: "&i200000031&"
+        34: "&i200000031&",
+        35: "&i1033625&"
     }
 
     # Show the menu and get the result

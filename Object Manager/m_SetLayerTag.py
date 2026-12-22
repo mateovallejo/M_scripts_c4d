@@ -52,6 +52,7 @@ def CreatePythonTag(obj):
     doc.AddUndo(c4d.UNDOTYPE_NEW, pyTag)
     CreateUserDataCycle(pyTag, "Method", "Recursive, Direct Children")  # ID 1
     CreateUserDataBool(pyTag, "Include Parent", True)                 # ID 2
+    CreateUserDataBool(pyTag, "Get Color From Object", True)          # ID 3
     # Python Tag code
     # -------------------------------------------------------
     pyTag[c4d.TPYTHON_CODE] = r"""# m_LayerFromObject (Python Tag)
@@ -83,6 +84,13 @@ def GetOrCreateLayer(doc, name):
         layer.InsertUnder(root)
     return layer
 
+def SetLayerColor(layer, color):
+    # Only write when the color differs (avoids triggering endless scene updates)
+    if (layer[c4d.ID_LAYER_COLOR] - color).GetLength() < 0.005:
+        return False
+    layer[c4d.ID_LAYER_COLOR] = color
+    return True
+
 def CollectChildren(obj, recursive):
     children = []
     child = obj.GetDown()
@@ -100,6 +108,7 @@ def main():
 
     method = op[c4d.ID_USERDATA, 1]
     includeParent = op[c4d.ID_USERDATA, 2]
+    colorFromObject = op[c4d.ID_USERDATA, 3]
     recursive = (method == 0)
 
     targets = CollectChildren(obj, recursive)
@@ -117,6 +126,10 @@ def main():
         if target.GetLayerObject(doc) != layer:
             target.SetLayerObject(layer)
             changed = True
+
+    # Match the layer color to the object's display color
+    if colorFromObject and SetLayerColor(layer, obj[c4d.ID_BASEOBJECT_COLOR]):
+        changed = True
 
     if changed:
         c4d.EventAdd()

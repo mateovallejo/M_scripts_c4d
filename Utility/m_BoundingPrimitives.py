@@ -1,9 +1,10 @@
 """
 Author: Mateo Vallejo
 Website: https://mateovallejo.com
-Version: 1.3.5
+Version: 1.4.0
 Description: Creates a primitive that matches the bounding box dimensions of selected objects,
              with axis orientation selection. Sphere rotated for axis simulation. Pyramid fixed.
+             Plane is centered in the bounding box and faces the chosen axis.
 """
 
 import c4d
@@ -20,7 +21,8 @@ def create_primitive_menu():
         c4d.Ocone: "Cone",
         c4d.Opyramid: "Pyramid",
         c4d.Otube: "Tube",
-        c4d.Ocapsule: "Capsule"
+        c4d.Ocapsule: "Capsule",
+        c4d.Oplane: "Plane"
     }
     entries = c4d.BaseContainer()
     menu_map = {}
@@ -190,6 +192,16 @@ def create_bounding_primitive(primitive_type, axis, min_point, max_point, doc, r
         h, r = get_height_radius(size, axis)
         primitive[c4d.PRIM_CAPSULE_HEIGHT] = h
         primitive[c4d.PRIM_CAPSULE_RADIUS] = r
+    elif primitive_type == c4d.Oplane:
+        # Same axis mapping as the pyramid, without the depth along the axis
+        if axis in (c4d.PRIM_AXIS_XP, c4d.PRIM_AXIS_XN):
+            width, height = size.y, size.z
+        elif axis in (c4d.PRIM_AXIS_YP, c4d.PRIM_AXIS_YN):
+            width, height = size.x, size.z
+        else:
+            width, height = size.x, size.y
+        primitive[c4d.PRIM_PLANE_WIDTH] = width
+        primitive[c4d.PRIM_PLANE_HEIGHT] = height
 
     # -------------------
     # Apply rotation for sphere
